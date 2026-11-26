@@ -1,0 +1,334 @@
+{
+  "name": "zovo-cursor-rules-inspector",
+  "displayName": "AI Rules & CLAUDE.md Inspector",
+  "description": "Open .cursorrules, .mdc, CLAUDE.md, AGENTS.md and copilot-instructions.md in VS Code: sections, globs, token budget, conflicts and secret checks, locally.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#111827",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/cursor-rules-inspector-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/cursor-rules-inspector-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/cursor-rules-inspector-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "cursorrules",
+    "claude-md",
+    "agents-md",
+    "mdc",
+    "copilot-instructions",
+    "ai-rules",
+    "tokens",
+    "lint"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-rules.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-rules.viewer",
+        "displayName": "AI Rules & CLAUDE.md Inspector",
+        "selector": [
+          {
+            "filenamePattern": ".cursorrules"
+          },
+          {
+            "filenamePattern": "*.mdc"
+          },
+          {
+            "filenamePattern": "CLAUDE.md"
+          },
+          {
+            "filenamePattern": "AGENTS.md"
+          },
+          {
+            "filenamePattern": "copilot-instructions.md"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoRules.openWith",
+        "title": "Open in AI Rules & CLAUDE.md Inspector",
+        "category": "AI Rules Inspector",
+        "icon": "$(book)"
+      },
+      {
+        "command": "zovoRules.openSample",
+        "title": "Open the Sample AI Rules File",
+        "category": "AI Rules Inspector"
+      },
+      {
+        "command": "zovoRules.openWalkthrough",
+        "title": "Get Started",
+        "category": "AI Rules Inspector"
+      },
+      {
+        "command": "zovoRules.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "AI Rules Inspector"
+      },
+      {
+        "command": "zovoRules.supportDeveloper",
+        "title": "Support the developer",
+        "category": "AI Rules Inspector"
+      },
+      {
+        "command": "zovoRules.auditRules",
+        "title": "Audit AI rules for conflicts and token budget (Pro, 1 free try)",
+        "category": "AI Rules Inspector"
+      },
+      {
+        "command": "zovoRules.diffRuleSets",
+        "title": "Compare two AI rule files (Pro, 1 free try)",
+        "category": "AI Rules Inspector"
+      },
+      {
+        "command": "zovoRules.exportPromptBundle",
+        "title": "Export normalized Markdown and JSON rules pack (Pro, 1 free try)",
+        "category": "AI Rules Inspector"
+      },
+      {
+        "command": "zovoRules.zovoPro.auditRules",
+        "title": "Zovo Pro: Audit AI rules for conflicts and token budget"
+      },
+      {
+        "command": "zovoRules.zovoPro.diffRuleSets",
+        "title": "Zovo Pro: Compare two AI rule files"
+      },
+      {
+        "command": "zovoRules.zovoPro.exportPromptBundle",
+        "title": "Zovo Pro: Export normalized Markdown and JSON rules pack"
+      },
+      {
+        "command": "zovoRules.zovoTitle.auditRules",
+        "title": "Zovo Pro: Audit AI rules for conflicts and token budget"
+      },
+      {
+        "command": "zovoRules.zovoTitle.diffRuleSets",
+        "title": "Zovo Pro: Compare two AI rule files"
+      },
+      {
+        "command": "zovoRules.zovoTitle.exportPromptBundle",
+        "title": "Zovo Pro: Export normalized Markdown and JSON rules pack"
+      },
+      {
+        "command": "zovoRules.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRules.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRules.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRules.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRules.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRules.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRules.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoRules.zovoTitle.auditRules",
+          "when": "activeCustomEditorId == 'zovo-rules.viewer' && config.zovoRules.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRules.zovoTitle.diffRuleSets",
+          "when": "activeCustomEditorId == 'zovo-rules.viewer' && config.zovoRules.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRules.zovoTitle.exportPromptBundle",
+          "when": "activeCustomEditorId == 'zovo-rules.viewer' && config.zovoRules.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoRules.openWith",
+          "when": "resourceFilename =~ /^(\\.cursorrules|.*\\.mdc|CLAUDE\\.md|AGENTS\\.md|copilot-instructions\\.md)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoRules.zovoPro.auditRules",
+          "when": "resourceFilename =~ /^(\\.cursorrules|.*\\.mdc|CLAUDE\\.md|AGENTS\\.md|copilot-instructions\\.md)$/i && !explorerResourceIsFolder && config.zovoRules.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRules.zovoPro.diffRuleSets",
+          "when": "resourceFilename =~ /^(\\.cursorrules|.*\\.mdc|CLAUDE\\.md|AGENTS\\.md|copilot-instructions\\.md)$/i && !explorerResourceIsFolder && config.zovoRules.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRules.zovoPro.exportPromptBundle",
+          "when": "resourceFilename =~ /^(\\.cursorrules|.*\\.mdc|CLAUDE\\.md|AGENTS\\.md|copilot-instructions\\.md)$/i && !explorerResourceIsFolder && config.zovoRules.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoRules.auditRules",
+          "when": "config.zovoRules.showProTools"
+        },
+        {
+          "command": "zovoRules.diffRuleSets",
+          "when": "config.zovoRules.showProTools"
+        },
+        {
+          "command": "zovoRules.exportPromptBundle",
+          "when": "config.zovoRules.showProTools"
+        },
+        {
+          "command": "zovoRules.zovoPro.auditRules",
+          "when": "false"
+        },
+        {
+          "command": "zovoRules.zovoPro.diffRuleSets",
+          "when": "false"
+        },
+        {
+          "command": "zovoRules.zovoPro.exportPromptBundle",
+          "when": "false"
+        },
+        {
+          "command": "zovoRules.zovoTitle.auditRules",
+          "when": "false"
+        },
+        {
+          "command": "zovoRules.zovoTitle.diffRuleSets",
+          "when": "false"
+        },
+        {
+          "command": "zovoRules.zovoTitle.exportPromptBundle",
+          "when": "false"
+        },
+        {
+          "command": "zovoRules.openWith",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Rules & CLAUDE.md Inspector",
+      "properties": {
+        "zovoRules.maxFileMB": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in the AI Rules & CLAUDE.md Inspector."
+        },
+        "zovoRules.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Rows shown on one page of the rule sections table."
+        },
+        "zovoRules.tokenWarnThreshold": {
+          "type": "number",
+          "default": 4000,
+          "minimum": 500,
+          "maximum": 64000,
+          "description": "Warn when the estimated token budget of a rule file exceeds this limit."
+        },
+        "zovoRules.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (rules audit, rule diff and prompt bundle export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoRules.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a Marketplace rating after 2 AI rule files open without an error. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoRules.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.rulesinsp.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoRules.start",
+        "title": "Get started with the AI Rules & CLAUDE.md Inspector",
+        "description": "Inspect .cursorrules, .mdc, CLAUDE.md, AGENTS.md and copilot-instructions.md files in VS Code: sections, frontmatter globs, token budget, conflicts and secret warnings, locally.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an AI rules file",
+            "description": "Click any .cursorrules, .mdc, CLAUDE.md, AGENTS.md or copilot-instructions.md file in the Explorer to inspect sections, frontmatter globs, token budget and findings.\n[Open the sample AI rules file](command:zovoRules.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An AI rules file open in the inspector showing rule sections, frontmatter globs, estimated token budget and conflict or secret warnings."
+            },
+            "completionEvents": [
+              "onCommand:zovoRules.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

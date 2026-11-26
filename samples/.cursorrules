@@ -1,0 +1,22 @@
+---
+description: Core TypeScript and API workspace conventions
+globs: src/**/*.ts, tests/**/*.test.ts
+alwaysApply: true
+---
+# Workspace Engineering Rules
+
+- Keep functions small and pure where possible.
+- Always write unit tests for new parser modules.
+- Use 2 spaces for indentation across all source files.
+- Prefer single quotes in TypeScript and JavaScript files.
+
+## Dependencies and Tooling
+
+- Use pnpm for installing and running workspace scripts.
+- Run typecheck before committing changes.
+- Keep functions small and pure where possible.
+
+## Legacy Migration Notes
+
+- Always use tabs in legacy billing templates.
+- Reference staging docs at http://staging-docs.internal.example/api
